@@ -21,6 +21,8 @@ extern const uint8_t CH_BASE;
 extern const uint8_t CH_J1;
 extern const uint8_t CH_J2;
 extern const uint8_t CH_J3;
+extern const uint8_t OE_PIN; // Output Enable pin for the electromagnet
+
 
 // Servo control parameters
 extern const int SERVO_FREQ;

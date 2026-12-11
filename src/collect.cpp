@@ -27,6 +27,9 @@ void collectKey(int keyID){
     moveTo(keyLocations[keyID][0] - offsetX, keyLocations[keyID][1], keyLocations[keyID][2]);
     delay(100); // wait for 1.5 seconds before moving to the target position
 
+    // turn on pin 8 of arduino to activate the electromagnet to pick up the key
+    digitalWrite(8, LOW);
+
     // move into key location
     moveTo(keyLocations[keyID][0], keyLocations[keyID][1], keyLocations[keyID][2]);
     delay(2200); // wait for 1 second before moving to the target position
@@ -39,4 +42,6 @@ void collectKey(int keyID){
     Serial.println("Returning to starting position...");
     moveTo(250, 120, 0); // reach 250mm, height 120mm, base angle 0 degrees
 
+    // turn of electromagnet to release the key
+    digitalWrite(8, HIGH);
 }

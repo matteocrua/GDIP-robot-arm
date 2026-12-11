@@ -28,8 +28,11 @@
 #include "main.h"
 
 void setup() {
+  pinMode(OE_PIN, OUTPUT); // set pin 7 as on/off for the servos
+  digitalWrite(OE_PIN, HIGH); // turn off motors at start
   // set baud rate for serial communication
   Serial.begin(115200);
+  pinMode(8, OUTPUT); // set pin 8 as output for the electromagnet
 
   // initialize the PWM driver and set the frequency for the servos
   pwm.begin();
@@ -45,7 +48,8 @@ void setup() {
 
   delay(1000); // wait for 1s
   moveTo(250, 120, 0); // face user starting position
-  
+  digitalWrite(8, HIGH); // turn off electromagnet
+  digitalWrite(OE_PIN, LOW); // turn on servos
 }
 
 void loop() {

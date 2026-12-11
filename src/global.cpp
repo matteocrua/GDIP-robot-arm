@@ -3,6 +3,7 @@
 
 // Global definitions for variables and constants for the robot arm
 
+
 // Arm geometry for the Lynx Motion AL5D Robot Arm
 const ArmGeometry ARM = {
   90.0f,
@@ -20,6 +21,8 @@ const uint8_t CH_BASE = 12;
 const uint8_t CH_J1 = 13;
 const uint8_t CH_J2 = 14;
 const uint8_t CH_J3 = 15;
+const uint8_t OE_PIN = 7; // Output Enable pin for the electromagnet
+
 
 // Servo control parameters
 const int SERVO_FREQ = 50;
